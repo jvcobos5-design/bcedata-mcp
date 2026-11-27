@@ -24,31 +24,78 @@ Un servidor del [Model Context Protocol (MCP)](https://modelcontextprotocol.io) 
 
 ---
 
-## Instalación y ejecución local con `uv`
+## Guía de Instalación y Conexión Paso a Paso
 
-**Requisitos:** Python 3.11+ y [`uv`](https://docs.astral.sh/uv/).
+Sigue estos 4 pasos sencillos para tener `bcedata-mcp` listo y conectado a tu cliente de IA.
+
+### Paso 1 — Instalar prerrequisitos (`git` y `uv`)
+
+Necesitas tener instalado [Git](https://git-scm.com/) y [`uv`](https://docs.astral.sh/uv/) (el gestor ultra-rápido de paquetes para Python).
+
+- **Windows (PowerShell):**
+  ```powershell
+  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+  ```
+- **macOS / Linux (Terminal):**
+  ```bash
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
+
+> 💡 **No necesitas instalar Python manualmente:** `uv` descarga y gestiona automáticamente Python 3.11+ en un entorno aislado sin alterar tu sistema.
+
+---
+
+### Paso 2 — Descargar el proyecto e instalar dependencias
+
+Abre una terminal y clona el repositorio:
 
 ```bash
 git clone https://github.com/jvcobos5-design/bcedata-mcp.git
 cd bcedata-mcp
 uv sync
-uv run bcedata-mcp
 ```
 
-*(El servidor escucha peticiones JSON-RPC por `stdin`/`stdout` y envía cualquier diagnóstico únicamente a `stderr`).*
+`uv sync` creará el entorno virtual e instalará todas las dependencias necesarias en cuestión de segundos.
+
+> 📍 **Obtén la ruta absoluta de la carpeta:**  
+> La necesitarás en el siguiente paso. Estando dentro de `bcedata-mcp`, ejecuta:
+> - En **PowerShell / macOS / Linux**: `pwd`
+> - En **Símbolo del sistema (CMD)**: `cd`
+>
+> *(Ejemplo en Windows: `C:\Users\tu-usuario\bcedata-mcp` | En macOS/Linux: `/Users/tu-usuario/bcedata-mcp`)*
+
+> ℹ️ **¿Debo dejar una terminal abierta? No.**  
+> Los clientes MCP (Antigravity, Claude Desktop, Windsurf, etc.) gestionan y arrancan el proceso en segundo plano cada vez que lo necesitan.
+>
+> <details>
+> <summary>🔍 Solo para pruebas manuales o diagnóstico</summary>
+>
+> Si deseas comprobar manualmente que el servidor responde por `stdio`, puedes ejecutar:
+> ```bash
+> uv run bcedata-mcp
+> ```
+> *(El proceso esperará mensajes JSON-RPC por entrada estándar. Puedes cerrarlo con `Ctrl + C`).*
+> </details>
 
 ---
 
-## Registro en Clientes MCP
+### Paso 3 — Conectar con tu cliente MCP (Antigravity, Claude Desktop, Windsurf, Gemini CLI, Claude Code)
 
-En los ejemplos siguientes, reemplaza `"/ruta/absoluta/a/bcedata-mcp"` por la ruta absoluta donde clonaste el repositorio.
+Ubica el archivo de configuración correspondiente a tu cliente:
 
-> **Nota para Windows:** En los archivos JSON puedes usar barras normales (`"C:/ruta/absoluta/a/bcedata-mcp"`) o barras invertidas dobles (`"C:\\ruta\\absoluta\\a\\bcedata-mcp"`).
+| Cliente | Sistema Operativo | Archivo de configuración |
+| --- | --- | --- |
+| **Antigravity** | Windows | `%USERPROFILE%\.gemini\antigravity\mcp_config.json` |
+| **Antigravity** | macOS / Linux | `~/.gemini/antigravity/mcp_config.json` |
+| **Claude Desktop** | Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+| **Claude Desktop** | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| **Windsurf** | Todos | `~/.codeium/windsurf/mcp_config.json` |
+| **Gemini CLI** | Todos | `~/.gemini/settings.json` |
 
-### 1. Antigravity, Windsurf, Claude Desktop y Gemini CLI (Archivo JSON)
+#### A. Si el archivo aún no existe (o está vacío)
+Crea el archivo y pega la estructura completa con la ruta donde clonaste el proyecto:
 
-Agrega el siguiente bloque dentro de `"mcpServers"` en el archivo de configuración de tu cliente y reinícialo:
-
+**En Windows:**
 ```json
 {
   "mcpServers": {
@@ -57,7 +104,25 @@ Agrega el siguiente bloque dentro de `"mcpServers"` en el archivo de configuraci
       "args": [
         "run",
         "--directory",
-        "/ruta/absoluta/a/bcedata-mcp",
+        "C:/Users/tu-usuario/bcedata-mcp",
+        "bcedata-mcp"
+      ]
+    }
+  }
+}
+```
+*(Nota en Windows: Puedes usar barras normales `/` como en el ejemplo o barras invertidas dobles `\\`, p. ej. `"C:\\Users\\tu-usuario\\bcedata-mcp"`).*
+
+**En macOS / Linux:**
+```json
+{
+  "mcpServers": {
+    "bcedata": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/Users/tu-usuario/bcedata-mcp",
         "bcedata-mcp"
       ]
     }
@@ -65,22 +130,62 @@ Agrega el siguiente bloque dentro de `"mcpServers"` en el archivo de configuraci
 }
 ```
 
-| Cliente | Archivo de configuración |
-| --- | --- |
-| **Antigravity (Windows)** | `%USERPROFILE%\.gemini\antigravity\mcp_config.json` |
-| **Antigravity (macOS / Linux)** | `~/.gemini/antigravity/mcp_config.json` |
-| **Claude Desktop (Windows)** | `%APPDATA%\Claude\claude_desktop_config.json` |
-| **Claude Desktop (macOS)** | `~/Library/Application Support/Claude/claude_desktop_config.json` |
-| **Windsurf** | `~/.codeium/windsurf/mcp_config.json` |
-| **Gemini CLI** | `~/.gemini/settings.json` |
+#### B. Si ya tienes otros servidores configurados
+Solo agrega el bloque `"bcedata"` dentro del objeto `"mcpServers"` existente, recordando separarlo con una coma del servidor anterior:
 
-### 2. Claude Code (Línea de comandos)
+```json
+{
+  "mcpServers": {
+    "otro-servidor": {
+      "command": "..."
+    },
+    "bcedata": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "C:/Users/tu-usuario/bcedata-mcp",
+        "bcedata-mcp"
+      ]
+    }
+  }
+}
+```
 
-Registra el servidor directamente desde la terminal con:
+#### C. Claude Code (Línea de comandos)
+Si usas Claude Code, puedes registrarlo directamente con un solo comando en tu terminal:
 
 ```bash
 claude mcp add bcedata -- uv run --directory "/ruta/absoluta/a/bcedata-mcp" bcedata-mcp
 ```
+
+---
+
+### Paso 4 — Reiniciar y verificar que funciona
+
+1. **Cierra por completo la aplicación:** Asegúrate de cerrar la ventana y salir del proceso (en Windows, comprueba que no quede minimizado en la bandeja del sistema junto al reloj).
+2. **Vuelve a abrir tu cliente MCP.**
+3. **Envía un prompt de prueba para confirmar la conexión:**
+   > *"¿Qué herramientas de BCEData tienes disponibles? Busca el último dato de la Balanza Comercial de Ecuador."*
+
+El asistente detectará las 4 herramientas de `bcedata-mcp` (`buscar_operaciones_bce`, `listar_series_bce`, `obtener_metadatos_serie`, `obtener_datos_bce`) y responderá con datos oficiales en tiempo real desde BCEData.
+
+---
+
+## Solución de problemas frecuentes (Troubleshooting)
+
+- **`uv` no se reconoce como comando en Windows:**
+  - Si tu cliente MCP reporta que no encuentra `uv`, abre PowerShell y ejecuta `where.exe uv` para localizar la ruta completa de instalación (habitualmente `C:\Users\<tu-usuario>\.local\bin\uv.exe`).
+  - En tu archivo de configuración, sustituye `"command": "uv"` por la ruta absoluta usando barras normales:
+    ```json
+    "command": "C:/Users/tu-usuario/.local/bin/uv.exe"
+    ```
+- **Error de JSON inválido (`SyntaxError` o fallo al cargar configuración):**
+  - Asegúrate de **no dejar una coma sobrante** (`trailing comma`) después del último elemento de una lista o diccionario.
+  - Verifica que en Windows no hayas usado barras invertidas simples (`\`). Debes usar siempre `/` o `\\`.
+- **El cliente no muestra las herramientas:**
+  - Verifica que la ruta indicada en `--directory` sea la carpeta exacta donde clonaste el proyecto (la que contiene `pyproject.toml`).
+  - Confirma que ejecutaste `uv sync` dentro de esa carpeta antes de conectar el cliente.
 
 ---
 
