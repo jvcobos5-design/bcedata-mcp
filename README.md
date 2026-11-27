@@ -29,7 +29,7 @@ Un servidor del [Model Context Protocol (MCP)](https://modelcontextprotocol.io) 
 **Requisitos:** Python 3.11+ y [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/<tu-usuario>/bcedata-mcp.git
+git clone https://github.com/jvcobos5-design/bcedata-mcp.git
 cd bcedata-mcp
 uv sync
 uv run bcedata-mcp
