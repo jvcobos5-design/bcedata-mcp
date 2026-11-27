@@ -9,7 +9,7 @@ description = "Servidor MCP oficial de solo lectura para consultar y extraer est
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-authors = [{ name = "Jair Cobos - Banco Central del Ecuador (BCE)" }]
+authors = [{ name = "BCEData MCP Contributors" }]
 keywords = [
     "mcp",
     "model-context-protocol",

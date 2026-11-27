@@ -29,13 +29,8 @@ Un servidor del [Model Context Protocol (MCP)](https://modelcontextprotocol.io) 
 **Requisitos:** Python 3.11+ y [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/jvcobos5-design/bcedata-mcp.git
+git clone https://github.com/<tu-usuario>/bcedata-mcp.git
 cd bcedata-mcp
-```
-
-Para arrancar el servidor manualmente en modo `stdio`:
-
-```bash
 uv sync
 uv run bcedata-mcp
 ```
@@ -46,12 +41,13 @@ uv run bcedata-mcp
 
 ## Registro en Clientes MCP
 
-### 1. Antigravity (`mcp_config.json`) / Windsurf / Claude Desktop
+En los ejemplos siguientes, reemplaza `"/ruta/absoluta/a/bcedata-mcp"` por la ruta absoluta donde clonaste el repositorio.
 
-Agrega el siguiente bloque dentro de `"mcpServers"` en tu archivo de configuración:
+> **Nota para Windows:** En los archivos JSON puedes usar barras normales (`"C:/ruta/absoluta/a/bcedata-mcp"`) o barras invertidas dobles (`"C:\\ruta\\absoluta\\a\\bcedata-mcp"`).
 
-- **Antigravity:** `C:\Users\jvcobos\.gemini\antigravity\mcp_config.json`
-- **Claude Desktop (Windows):** `%APPDATA%\Claude\claude_desktop_config.json`
+### 1. Antigravity, Windsurf, Claude Desktop y Gemini CLI (Archivo JSON)
+
+Agrega el siguiente bloque dentro de `"mcpServers"` en el archivo de configuración de tu cliente y reinícialo:
 
 ```json
 {
@@ -61,7 +57,7 @@ Agrega el siguiente bloque dentro de `"mcpServers"` en tu archivo de configuraci
       "args": [
         "run",
         "--directory",
-        "C:\\Users\\jvcobos\\Desktop\\BCE\\Proyectos\\bce-mcp\\bcedata-mcp",
+        "/ruta/absoluta/a/bcedata-mcp",
         "bcedata-mcp"
       ]
     }
@@ -69,12 +65,21 @@ Agrega el siguiente bloque dentro de `"mcpServers"` en tu archivo de configuraci
 }
 ```
 
-### 2. Gemini CLI (`~/.gemini/settings.json`) o Claude Code
+| Cliente | Archivo de configuración |
+| --- | --- |
+| **Antigravity (Windows)** | `%USERPROFILE%\.gemini\antigravity\mcp_config.json` |
+| **Antigravity (macOS / Linux)** | `~/.gemini/antigravity/mcp_config.json` |
+| **Claude Desktop (Windows)** | `%APPDATA%\Claude\claude_desktop_config.json` |
+| **Claude Desktop (macOS)** | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| **Windsurf** | `~/.codeium/windsurf/mcp_config.json` |
+| **Gemini CLI** | `~/.gemini/settings.json` |
 
-En `~/.gemini/settings.json` utiliza exactamente el mismo bloque `"mcpServers"` anterior, o desde terminal con Claude Code:
+### 2. Claude Code (Línea de comandos)
+
+Registra el servidor directamente desde la terminal con:
 
 ```bash
-claude mcp add bcedata -- uv run --directory "C:\Users\jvcobos\Desktop\BCE\Proyectos\bce-mcp\bcedata-mcp" bcedata-mcp
+claude mcp add bcedata -- uv run --directory "/ruta/absoluta/a/bcedata-mcp" bcedata-mcp
 ```
 
 ---

@@ -285,7 +285,7 @@ Todas las herramientas están fuertemente tipadas con **Pydantic v2** (`extra="f
 ## 5. Árbol de Archivos Propuesto para `bcedata-mcp`
 
 ```text
-C:\Users\jvcobos\Desktop\BCE\Proyectos\bce-mcp\bcedata-mcp\
+bcedata-mcp/
 ├── .gitignore
 ├── .python-version
 ├── PLAN.md
