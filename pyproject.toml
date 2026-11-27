@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bcedata-mcp"
+version = "0.1.0"
+description = "Servidor MCP oficial de solo lectura para consultar y extraer estadísticas del Banco Central del Ecuador (BCEData)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Jair Cobos - Banco Central del Ecuador (BCE)" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "bce",
+    "bcedata",
+    "ecuador",
+    "central-bank",
+    "statistics",
+    "official-statistics",
+    "open-data",
+    "llm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "mcp[cli]>=2.1.1,<3.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "pydantic>=2.0.0,<3.0.0",
+]
+
+[project.urls]
+"BCEData Portal" = "https://contenido.bce.fin.ec/bcedata/"
+"BCEData REST API" = "https://contenido.bce.fin.ec/wp-json/bcedata/v1"
+
+[project.scripts]
+bcedata-mcp = "bcedata_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bcedata_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"Resources/bcedata_mcp_instructions.md" = "bcedata_mcp/Resources/bcedata_mcp_instructions.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "Resources", "README.md", "PLAN.md", "pyproject.toml"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
