@@ -29,13 +29,14 @@ Un servidor del [Model Context Protocol (MCP)](https://modelcontextprotocol.io) 
 **Requisitos:** Python 3.11+ y [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
-cd C:\Users\jvcobos\Desktop\BCE\Proyectos\bce-mcp\bcedata-mcp
-uv sync
+git clone https://github.com/jvcobos5-design/bcedata-mcp.git
+cd bcedata-mcp
 ```
 
 Para arrancar el servidor manualmente en modo `stdio`:
 
 ```bash
+uv sync
 uv run bcedata-mcp
 ```
 
