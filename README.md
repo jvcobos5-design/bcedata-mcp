@@ -125,6 +125,27 @@ sequenceDiagram
 
 ---
 
+## Catálogo de cuadros y series disponibles
+
+El catálogo oficial de **BCEData** indexado en vivo contiene actualmente **81 cuadros estadísticos** y **3.742 series oficiales** publicadas por el Banco Central del Ecuador en los cuatro sectores macroeconómicos (Monetario y Financiero, Finanzas Públicas, Sector Externo y Sector Real).
+
+### Cómo leer las tablas
+
+- **ID**: identificador interno del cuadro en la API de BCEData (`operacion_id`, p. ej. `71`).
+- **Código**: numeración jerárquica oficial del cuadro en BCEData (p. ej. `3.2.3`).
+- **Sector / Subtema**: rama económica dentro del árbol oficial del BCE.
+- **Nombre**: título oficial del cuadro tal como lo publica el Banco Central del Ecuador.
+
+👉 Consulta el índice completo de los **81 cuadros** y el desglose desplegable de las **3.742 series** (con su `serie_id` canónico, nombre, ruta, unidad de medida y frecuencia) en **[`CATALOGO.md`](./CATALOGO.md)**.
+
+Para regenerar el catálogo en cualquier momento contra la API en vivo de BCEData:
+
+```bash
+uv run --no-sync python scripts/generar_catalogo.py
+```
+
+---
+
 ## Ejemplos de Consultas
 
 - *"¿Cuáles fueron las exportaciones totales y petroleras de Ecuador entre enero y septiembre de 2026 según BCEData?"*
